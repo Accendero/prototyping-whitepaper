@@ -1,8 +1,14 @@
 import sqlite3
 import random
+import os
 
 def create_mock_db():
-    conn = sqlite3.connect('data/instrument_data.db')
+    # Ensure the data directory exists
+    db_dir = 'data'
+    os.makedirs(db_dir, exist_ok=True)
+    db_path = os.path.join(db_dir, 'instrument_data.db')
+
+    conn = sqlite3.connect(db_path)
     c = conn.cursor()
 
     # Create tables
