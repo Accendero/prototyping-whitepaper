@@ -1,0 +1,12 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated database files
+*.db
+
+# Generated data files
+data/*.xlsx
+
+# Test-generated files
+tests/*.xlsx
