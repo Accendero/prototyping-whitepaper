@@ -1,5 +1,19 @@
-import tkinter as tk
-from tkinter import ttk, filedialog, messagebox
+import sys
+
+try:
+    import tkinter as tk
+    from tkinter import ttk, filedialog, messagebox
+except ImportError:
+    print("Fatal Error: Tkinter is not installed or not in the system's path.")
+    print("This is a required dependency for the GUI.")
+    print("\nInstallation instructions:")
+    print("--------------------------")
+    print("On Debian/Ubuntu: sudo apt-get install python3-tk")
+    print("On Fedora/CentOS/RHEL: sudo dnf install python3-tkinter")
+    print("On macOS (using Homebrew): brew install python-tk")
+    print("On Windows: Tkinter is usually included with Python. If not, please reinstall Python from python.org, ensuring the 'tcl/tk and IDLE' checkbox is selected during installation.")
+    sys.exit(1)
+
 import pandas as pd
 import openpyxl
 import os
