@@ -50,6 +50,20 @@ class App(tk.Tk):
         self._create_export_section(main_frame)
         self._create_status_section(main_frame)
 
+        # Final setup after all UI elements are created
+        self.connect_to_db()
+        self.protocol("WM_DELETE_WINDOW", self.on_closing)
+
+    def _create_header_section(self):
+        header_frame = ttk.Frame(self, padding="10")
+        header_frame.pack(fill=tk.X)
+
+        title_label = ttk.Label(header_frame, text="Lab Data Export Application", font=("Arial", 16, "bold"))
+        title_label.pack(side=tk.LEFT, expand=True)
+
+        self.db_status_label = ttk.Label(header_frame, text="Database: Not Connected", foreground="red")
+        self.db_status_label.pack(side=tk.RIGHT)
+
     def _create_import_section(self, parent):
         import_frame = ttk.LabelFrame(parent, text="Step 1: Import Experiment Metadata", padding="10")
         import_frame.grid(row=0, column=0, sticky="ew", padx=5, pady=5)

@@ -1,35 +1,34 @@
 import pandas as pd
+import os
 
-def create_valid_excel():
+def create_test_excel(excel_path="data/test_input.xlsx"):
+    """
+    Creates a mock Excel file with a predefined, deterministic dataset
+    for integration testing purposes.
+
+    The dataset is designed to align with the data created by create_mock_db.
+    - EXP-001: Valid and in the DB.
+    - EXP-002: Valid and in the DB.
+    - EXP-003: Valid format, but not in the DB (for validation testing).
+    """
+    db_dir = os.path.dirname(excel_path)
+    if db_dir:
+        os.makedirs(db_dir, exist_ok=True)
+
     data = {
-        "Experiment ID": ["EXP-2024-001", "EXP-2024-002", "EXP-2024-003"],
-        "Experiment Name": ["Protein Analysis A", "Cell Culture Test", "DNA Sequencing Run"],
-        "Experiment Date": ["2024-01-15", "2024-01-16", "2024-01-17"],
-        "Technician Name": ["Dr. Smith", "Dr. Johnson", "Dr. Chen"],
+        "Experiment ID": ["EXP-001", "EXP-002", "EXP-003"],
+        "Experiment Name": ["Alpha", "Beta", "Gamma"],
+        "Experiment Date": ["2025-01-15", "2025-01-16", "2025-01-17"],
+        "Technician Name": ["Dr. Test", "Dr. Test", "Dr. Test"],
         "Successful Run?": ["Yes", "Yes", "No"]
     }
     df = pd.DataFrame(data)
-    df.to_excel("data/valid_experiments.xlsx", index=False)
 
-def create_invalid_missing_column_excel():
-    data = {
-        "Experiment ID": ["EXP-2024-001"],
-        "Experiment Name": ["Protein Analysis A"],
-        "Experiment Date": ["2024-01-15"],
-        "Successful Run?": ["Yes"]
-    }
-    df = pd.DataFrame(data)
-    df.to_excel("data/invalid_missing_column.xlsx", index=False)
+    if os.path.exists(excel_path):
+        os.remove(excel_path)
 
-def create_invalid_multi_sheet_excel():
-    df1 = pd.DataFrame({'A': [1], 'B': [2]})
-    df2 = pd.DataFrame({'C': [3], 'D': [4]})
-    with pd.ExcelWriter('data/invalid_multi_sheet.xlsx') as writer:
-        df1.to_excel(writer, sheet_name='Sheet1', index=False)
-        df2.to_excel(writer, sheet_name='Sheet2', index=False)
+    df.to_excel(excel_path, index=False, engine='openpyxl')
 
 if __name__ == "__main__":
-    create_valid_excel()
-    create_invalid_missing_column_excel()
-    create_invalid_multi_sheet_excel()
-    print("Test Excel files created successfully.")
+    create_test_excel()
+    print("Default test Excel file created at data/test_input.xlsx")
