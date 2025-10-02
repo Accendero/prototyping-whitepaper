@@ -25,20 +25,23 @@ class TestIntegration(unittest.TestCase):
         self.excel_path = "data/test_integration_input.xlsx"
         self.output_path = "data/test_integration_output.xlsx"
 
-        # Create mock data and database
         create_mock_db(self.db_path)
         create_test_excel(self.excel_path)
 
-        # Patch filedialog to prevent GUI pop-up
-        self.file_dialog_patcher = patch('src.main.filedialog.asksaveasfilename', return_value=self.output_path)
-        self.mock_asksaveasfilename = self.file_dialog_patcher.start()
+        # Patch UI-blocking components
+        self.patchers = {
+            'asksaveasfilename': patch('src.main.filedialog.asksaveasfilename', return_value=self.output_path),
+            'showinfo': patch('src.main.messagebox.showinfo'),
+            'showwarning': patch('src.main.messagebox.showwarning'),
+            'showerror': patch('src.main.messagebox.showerror'),
+            'askokcancel': patch('src.main.messagebox.askokcancel', return_value=True)
+        }
+        for p in self.patchers.values():
+            p.start()
 
-        # Instantiate the app
         self.app = App()
-        # Prevent the app window from appearing and blocking the test
         self.app.withdraw()
 
-        # Override the database path and reconnect
         self.app.db_path = self.db_path
         if self.app.db_conn:
             self.app.db_conn.close()
@@ -46,15 +49,14 @@ class TestIntegration(unittest.TestCase):
 
     def tearDown(self):
         """Clean up the test environment after each test."""
-        self.file_dialog_patcher.stop()
+        for p in self.patchers.values():
+            p.stop()
 
-        # Destroy the app window
         try:
             self.app.destroy()
         except:
             pass
 
-        # Remove temporary files
         for path in [self.db_path, self.excel_path, self.output_path]:
             if os.path.exists(path):
                 os.remove(path)
@@ -71,16 +73,15 @@ class TestIntegration(unittest.TestCase):
         # Verify import status
         self.assertEqual(self.app.import_status_list.size(), 1)
         self.assertIn("SUCCESS", self.app.import_status_list.get(0))
-        # Verify data is loaded into the DataFrame
         self.assertEqual(len(self.app.imported_data), 3)
-        # Verify table is populated
         self.assertEqual(len(self.app.tree.get_children()), 3)
 
         # 3. Simulate selecting a valid experiment (EXP-001)
         exp_id_to_select = "EXP-001"
         item_to_select = None
+        # The column for Experiment ID is now at index 2 (Select, Source File, Experiment ID)
         for item_id in self.app.tree.get_children():
-            if self.app.tree.item(item_id, 'values')[1] == exp_id_to_select:
+            if self.app.tree.item(item_id, 'values')[2] == exp_id_to_select:
                 item_to_select = item_id
                 break
 
