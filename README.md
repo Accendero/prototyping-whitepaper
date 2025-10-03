@@ -29,6 +29,10 @@ A desktop application for importing, validating, and exporting laboratory experi
     python -m src.main
     ```
 
+## Specs and Templates
+
+All data to recreate this repo can be found in the spec directory.
+
 ## License
 
 This project has no license as it is exploratory code meant for prototyping and educational purposes.
