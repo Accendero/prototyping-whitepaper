@@ -1,0 +1,322 @@
+<svg viewBox="0 0 1400 1100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles with customizable primary and secondary colors -->
+  <defs>
+    <style>
+      :root {
+        --primary-color: #2196f3;
+        --primary-dark: #1976d2;
+        --secondary-color: #37474f;
+        --secondary-dark: #263238;
+      }
+      .title-bar { fill: var(--secondary-color, #37474f); }
+      .nav-bar { fill: var(--secondary-dark, #263238); }
+      .nav-item { fill: #78909c; stroke: #90a4ae; stroke-width: 2; }
+      .nav-item-active { fill: var(--primary-color, #2196f3); stroke: var(--primary-dark, #1976d2); stroke-width: 2; }
+      .subtitle-bar { fill: #eceff1; }
+      .section-bg { fill: #ffffff; stroke: #b0bec5; stroke-width: 1; }
+      .input-area { fill: #f5f7fa; stroke: #cfd8dc; stroke-width: 2; stroke-dasharray: 5,5; }
+      .process-area { fill: #ffffff; stroke: #b0bec5; stroke-width: 1; }
+      .button { fill: var(--primary-color, #2196f3); stroke: var(--primary-dark, #1976d2); stroke-width: 1; cursor: pointer; }
+      .button-secondary { fill: #90a4ae; stroke: #78909c; stroke-width: 1; }
+      .button-success { fill: #4caf50; stroke: #388e3c; stroke-width: 1; }
+      .button-danger { fill: #f44336; stroke: #d32f2f; stroke-width: 1; }
+      .text-white { fill: #ffffff; font-family: Arial, sans-serif; }
+      .text-dark { fill: #263238; font-family: Arial, sans-serif; }
+      .text-muted { fill: #78909c; font-family: Arial, sans-serif; }
+      .table-header { fill: var(--secondary-color, #37474f); }
+      .table-row { fill: #eceff1; }
+      .table-row-alt { fill: #ffffff; }
+      .icon-box { fill: none; stroke: #90a4ae; stroke-width: 2; }
+      .connected-indicator { fill: #4caf50; }
+      .warning-indicator { fill: #ff9800; }
+      .error-indicator { fill: #f44336; }
+      .info-badge { fill: #e3f2fd; stroke: #2196f3; stroke-width: 1; }
+    </style>
+  </defs>
+  
+  <!-- Title Bar Section -->
+  <rect class="title-bar" x="0" y="0" width="1400" height="60" rx="0"/>
+  <text class="text-white" x="20" y="38" font-size="20" font-weight="bold">Accendero Software</text>
+  <text class="text-white" x="260" y="38" font-size="18" font-weight="normal">| Lab Data Export Application</text>
+  <text class="text-white" x="1250" y="35" font-size="12" text-anchor="end">Logged in as: Lab Manager</text>
+  
+  <!-- Navigation Bar Section -->
+  <rect class="nav-bar" x="0" y="60" width="1400" height="70"/>
+  
+  <!-- Single Active Navigation Step -->
+  <g id="nav-step-1">
+    <rect class="nav-item-active" x="480" y="75" width="440" height="40" rx="5"/>
+    <circle fill="#ffffff" cx="530" cy="95" r="12"/>
+    <text class="text-dark" x="525" y="100" font-size="14" font-weight="bold">1</text>
+    <text class="text-white" x="550" y="100" font-size="14" font-weight="bold">Import → Select → Export Experiments</text>
+  </g>
+  
+  <!-- Subtitle Bar Section -->
+  <rect class="subtitle-bar" x="0" y="130" width="1400" height="50"/>
+  <text class="text-dark" x="30" y="155" font-size="20" font-weight="bold">Experiment Data Export Workflow</text>
+  <text class="text-muted" x="30" y="172" font-size="12">Import Excel metadata, select experiments, and export to formatted Excel file</text>
+  
+  <!-- Database Connection Status -->
+  <g id="db-status">
+    <circle class="connected-indicator" cx="1300" cy="155" r="8"/>
+    <text class="text-dark" x="1315" y="160" font-size="11" text-anchor="end">Database Connected</text>
+  </g>
+  
+  <!-- Main Content Area -->
+  
+  <!-- Step 1: Import Section -->
+  <g id="import-section">
+    <text class="text-dark" x="30" y="215" font-size="16" font-weight="bold">Step 1: Import Experiment Metadata</text>
+    
+    <!-- File Upload Area -->
+    <rect class="input-area" x="30" y="225" width="500" height="180" rx="5"/>
+    <g id="upload-icon">
+      <rect class="icon-box" x="245" y="255" width="70" height="60" rx="3"/>
+      <polyline points="265,285 280,270 295,285" fill="none" stroke="#90a4ae" stroke-width="2"/>
+      <line x1="280" y1="270" x2="280" y2="305" stroke="#90a4ae" stroke-width="2"/>
+    </g>
+    <text class="text-muted" x="280" y="335" font-size="14" text-anchor="middle" font-weight="bold">Drag and drop Excel files here</text>
+    <text class="text-muted" x="280" y="355" font-size="12" text-anchor="middle">or click to browse</text>
+    <text class="text-muted" x="280" y="375" font-size="10" text-anchor="middle">Accepted format: .xlsx | Multiple files supported</text>
+    <text class="text-muted" x="280" y="390" font-size="9" text-anchor="middle">Required columns: Experiment ID, Name, Date, Technician Name, Successful Run?</text>
+    
+    <!-- Import Status Panel -->
+    <rect class="section-bg" x="560" y="225" width="410" height="180" rx="5"/>
+    <text class="text-dark" x="580" y="250" font-size="14" font-weight="bold">Import Status</text>
+    
+    <g id="file-status-1">
+      <rect fill="#e8f5e9" stroke="#4caf50" stroke-width="2" x="580" y="265" width="360" height="35" rx="3"/>
+      <circle class="connected-indicator" cx="600" cy="282" r="6"/>
+      <text class="text-dark" x="615" y="287" font-size="11">experiments_batch1.xlsx - 45 experiments imported</text>
+    </g>
+    
+    <g id="file-status-2">
+      <rect fill="#e8f5e9" stroke="#4caf50" stroke-width="2" x="580" y="310" width="360" height="35" rx="3"/>
+      <circle class="connected-indicator" cx="600" cy="327" r="6"/>
+      <text class="text-dark" x="615" y="332" font-size="11">experiments_batch2.xlsx - 32 experiments imported</text>
+    </g>
+    
+    <g id="file-status-3">
+      <rect fill="#ffebee" stroke="#f44336" stroke-width="2" x="580" y="355" width="360" height="35" rx="3"/>
+      <circle class="error-indicator" cx="600" cy="372" r="6"/>
+      <text class="text-dark" x="615" y="377" font-size="11">experiments_invalid.xlsx - Missing required columns</text>
+    </g>
+    
+    <rect class="button-secondary" x="810" y="225" width="160" height="30" rx="3"/>
+    <text class="text-white" x="890" y="245" font-size="11" text-anchor="middle">Clear All Imports</text>
+  </g>
+  
+  <!-- Step 2: Display and Selection Section -->
+  <g id="selection-section">
+    <text class="text-dark" x="30" y="435" font-size="16" font-weight="bold">Step 2: Review and Select Experiments</text>
+    
+    <!-- Filter Controls -->
+    <rect class="section-bg" x="30" y="445" width="940" height="80" rx="5"/>
+    <text class="text-dark" x="50" y="470" font-size="12" font-weight="bold">Filters:</text>
+    
+    <!-- Technician Filter -->
+    <text class="text-dark" x="50" y="490" font-size="11">Technician:</text>
+    <rect fill="#ffffff" stroke="#b0bec5" stroke-width="1" x="50" y="495" width="180" height="25" rx="3"/>
+    <text class="text-muted" x="60" y="512" font-size="10">All Technicians</text>
+    <polygon points="220,507 215,502 210,507" fill="#78909c"/>
+    
+    <!-- Date Range Filter -->
+    <text class="text-dark" x="250" y="490" font-size="11">Date Range:</text>
+    <rect fill="#ffffff" stroke="#b0bec5" stroke-width="1" x="250" y="495" width="120" height="25" rx="3"/>
+    <text class="text-muted" x="260" y="512" font-size="10">Start Date</text>
+    <text class="text-dark" x="380" y="512" font-size="11">to</text>
+    <rect fill="#ffffff" stroke="#b0bec5" stroke-width="1" x="400" y="495" width="120" height="25" rx="3"/>
+    <text class="text-muted" x="410" y="512" font-size="10">End Date</text>
+    
+    <!-- Success Filter -->
+    <text class="text-dark" x="540" y="490" font-size="11">Status:</text>
+    <rect fill="#ffffff" stroke="#b0bec5" stroke-width="1" x="540" y="495" width="150" height="25" rx="3"/>
+    <text class="text-muted" x="550" y="512" font-size="10">All Runs</text>
+    <polygon points="680,507 675,502 670,507" fill="#78909c"/>
+    
+    <rect class="button" x="710" y="495" width="100" height="25" rx="3"/>
+    <text class="text-white" x="760" y="512" font-size="10" text-anchor="middle">Apply Filters</text>
+    
+    <rect class="button-secondary" x="820" y="495" width="130" height="25" rx="3"/>
+    <text class="text-white" x="885" y="512" font-size="10" text-anchor="middle">Clear Filters</text>
+    
+    <!-- Selection Controls -->
+    <text class="text-dark" x="50" y="545" font-size="11">Bulk Selection:</text>
+    <rect class="button-secondary" x="150" y="530" width="100" height="25" rx="3"/>
+    <text class="text-white" x="200" y="547" font-size="10" text-anchor="middle">Select All</text>
+    
+    <rect class="button-secondary" x="260" y="530" width="100" height="25" rx="3"/>
+    <text class="text-white" x="310" y="547" font-size="10" text-anchor="middle">Deselect All</text>
+    
+    <rect class="button-secondary" x="370" y="530" width="160" height="25" rx="3"/>
+    <text class="text-white" x="450" y="547" font-size="10" text-anchor="middle">Select Successful Only</text>
+    
+    <!-- Selection Counter -->
+    <rect class="info-badge" x="550" y="530" width="150" height="25" rx="3"/>
+    <text class="text-dark" x="625" y="547" font-size="11" text-anchor="middle" font-weight="bold">12 of 77 Selected</text>
+    
+    <!-- Data Preview / Results Table -->
+    <rect class="section-bg" x="30" y="565" width="940" height="280" rx="5"/>
+    <text class="text-dark" x="50" y="590" font-size="13" font-weight="bold">Imported Experiments</text>
+    
+    <!-- Table Header -->
+    <rect class="table-header" x="50" y="600" width="900" height="30"/>
+    <!-- Select All Checkbox -->
+    <rect fill="#ffffff" stroke="#ffffff" stroke-width="1" x="60" y="610" width="14" height="14" rx="2"/>
+    <text class="text-white" x="85" y="620" font-size="10" font-weight="bold">Source File</text>
+    <text class="text-white" x="235" y="620" font-size="10" font-weight="bold">Experiment ID</text>
+    <text class="text-white" x="370" y="620" font-size="10" font-weight="bold">Experiment Name</text>
+    <text class="text-white" x="570" y="620" font-size="10" font-weight="bold">Date</text>
+    <text class="text-white" x="700" y="620" font-size="10" font-weight="bold">Technician</text>
+    <text class="text-white" x="850" y="620" font-size="10" font-weight="bold">Success</text>
+    
+    <!-- Table Rows with Checkboxes -->
+    <rect class="table-row-alt" x="50" y="630" width="900" height="25"/>
+    <rect fill="#2196f3" stroke="#1976d2" stroke-width="1" x="60" y="637" width="14" height="14" rx="2"/>
+    <polyline points="63,644 67,648 72,639" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <text class="text-dark" x="85" y="647" font-size="9">batch1.xlsx</text>
+    <text class="text-dark" x="235" y="647" font-size="9">EXP-2024-001</text>
+    <text class="text-dark" x="370" y="647" font-size="9">Protein Analysis A</text>
+    <text class="text-dark" x="570" y="647" font-size="9">2024-01-15</text>
+    <text class="text-dark" x="700" y="647" font-size="9">Dr. Smith</text>
+    <text class="text-dark" x="850" y="647" font-size="9">Yes</text>
+    
+    <rect class="table-row" x="50" y="655" width="900" height="25"/>
+    <rect fill="#2196f3" stroke="#1976d2" stroke-width="1" x="60" y="662" width="14" height="14" rx="2"/>
+    <polyline points="63,669 67,673 72,664" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <text class="text-dark" x="85" y="672" font-size="9">batch1.xlsx</text>
+    <text class="text-dark" x="235" y="672" font-size="9">EXP-2024-002</text>
+    <text class="text-dark" x="370" y="672" font-size="9">Cell Culture Test</text>
+    <text class="text-dark" x="570" y="672" font-size="9">2024-01-16</text>
+    <text class="text-dark" x="700" y="672" font-size="9">Dr. Johnson</text>
+    <text class="text-dark" x="850" y="672" font-size="9">Yes</text>
+    
+    <rect class="table-row-alt" x="50" y="680" width="900" height="25"/>
+    <rect fill="#ffffff" stroke="#b0bec5" stroke-width="1" x="60" y="687" width="14" height="14" rx="2"/>
+    <text class="text-dark" x="85" y="697" font-size="9">batch2.xlsx</text>
+    <text class="text-dark" x="235" y="697" font-size="9">EXP-2024-003</text>
+    <text class="text-dark" x="370" y="697" font-size="9">DNA Sequencing Run</text>
+    <text class="text-dark" x="570" y="697" font-size="9">2024-01-17</text>
+    <text class="text-dark" x="700" y="697" font-size="9">Dr. Chen</text>
+    <text class="text-dark" x="850" y="697" font-size="9">No</text>
+    
+    <rect class="table-row" x="50" y="705" width="900" height="25"/>
+    <rect fill="#2196f3" stroke="#1976d2" stroke-width="1" x="60" y="712" width="14" height="14" rx="2"/>
+    <polyline points="63,719 67,723 72,714" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <text class="text-dark" x="85" y="722" font-size="9">batch1.xlsx</text>
+    <text class="text-dark" x="235" y="722" font-size="9">EXP-2024-004</text>
+    <text class="text-dark" x="370" y="722" font-size="9">Enzyme Activity Study</text>
+    <text class="text-dark" x="570" y="722" font-size="9">2024-01-18</text>
+    <text class="text-dark" x="700" y="722" font-size="9">Dr. Smith</text>
+    <text class="text-dark" x="850" y="722" font-size="9">Yes</text>
+    
+    <rect class="table-row-alt" x="50" y="730" width="900" height="25"/>
+    <rect fill="#2196f3" stroke="#1976d2" stroke-width="1" x="60" y="737" width="14" height="14" rx="2"/>
+    <polyline points="63,744 67,748 72,739" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <text class="text-dark" x="85" y="747" font-size="9">batch2.xlsx</text>
+    <text class="text-dark" x="235" y="747" font-size="9">EXP-2024-005</text>
+    <text class="text-dark" x="370" y="747" font-size="9">Microscopy Analysis</text>
+    <text class="text-dark" x="570" y="747" font-size="9">2024-01-19</text>
+    <text class="text-dark" x="700" y="747" font-size="9">Dr. Wilson</text>
+    <text class="text-dark" x="850" y="747" font-size="9">Yes</text>
+    
+    <!-- Pagination Controls -->
+    <g id="pagination">
+      <text class="text-muted" x="50" y="775" font-size="10">Showing 1-5 of 77 experiments</text>
+      
+      <!-- Rows per page selector -->
+      <text class="text-muted" x="300" y="775" font-size="10">Rows per page:</text>
+      <rect fill="#ffffff" stroke="#b0bec5" stroke-width="1" x="400" y="762" width="60" height="20" rx="3"/>
+      <text class="text-dark" x="430" y="776" font-size="10" text-anchor="middle">10</text>
+      <polygon points="455,770 450,775 445,770" fill="#78909c"/>
+      
+      <!-- Page navigation -->
+      <text class="text-muted" x="500" y="775" font-size="10">Page:</text>
+      
+      <!-- First page button -->
+      <rect class="button-secondary" x="550" y="762" width="30" height="20" rx="3"/>
+      <text class="text-white" x="565" y="776" font-size="10" text-anchor="middle">«</text>
+      
+      <!-- Previous page button -->
+      <rect class="button-secondary" x="585" y="762" width="30" height="20" rx="3"/>
+      <text class="text-white" x="600" y="776" font-size="10" text-anchor="middle">‹</text>
+      
+      <!-- Page number input -->
+      <rect fill="#ffffff" stroke="#b0bec5" stroke-width="1" x="620" y="762" width="40" height="20" rx="3"/>
+      <text class="text-dark" x="640" y="776" font-size="10" text-anchor="middle">1</text>
+      
+      <text class="text-muted" x="665" y="775" font-size="10">of 8</text>
+      
+      <!-- Next page button -->
+      <rect class="button" x="710" y="762" width="30" height="20" rx="3"/>
+      <text class="text-white" x="725" y="776" font-size="10" text-anchor="middle">›</text>
+      
+      <!-- Last page button -->
+      <rect class="button-secondary" x="745" y="762" width="30" height="20" rx="3"/>
+      <text class="text-white" x="760" y="776" font-size="10" text-anchor="middle">»</text>
+    </g>
+    
+    <!-- Validation Status -->
+    <rect fill="#fff3e0" stroke="#ff9800" stroke-width="2" x="50" y="800" width="900" height="35" rx="3"/>
+    <circle class="warning-indicator" cx="70" cy="817" r="8"/>
+    <text class="text-dark" x="90" y="822" font-size="11" font-weight="bold">Validation: 3 selected experiments not found in database. Export will exclude these.</text>
+  </g>
+  
+  <!-- Export Controls Panel -->
+  <rect class="section-bg" x="1000" y="445" width="370" height="400" rx="5"/>
+  <text class="text-dark" x="1020" y="475" font-size="15" font-weight="bold">Step 3: Export Configuration</text>
+  
+  <!-- Export Preview -->
+  <text class="text-dark" x="1020" y="505" font-size="12" font-weight="bold">Export Summary</text>
+  <rect fill="#e3f2fd" stroke="#2196f3" stroke-width="1" x="1020" y="515" width="330" height="100" rx="3"/>
+  <text class="text-dark" x="1040" y="535" font-size="11">Selected Experiments: 12</text>
+  <text class="text-dark" x="1040" y="555" font-size="11">Valid in Database: 9</text>
+  <text class="text-dark" x="1040" y="575" font-size="11">Will be Exported: 9</text>
+  <text class="text-muted" x="1040" y="595" font-size="10">Estimated records: ~4,500 data points</text>
+  
+  <!-- Output Format -->
+  <text class="text-dark" x="1020" y="640" font-size="12" font-weight="bold">Output Format</text>
+  <rect fill="#f5f7fa" stroke="#cfd8dc" stroke-width="1" x="1020" y="650" width="330" height="60" rx="3"/>
+  <text class="text-dark" x="1040" y="670" font-size="10">Format: Excel (.xlsx)</text>
+  <text class="text-dark" x="1040" y="687" font-size="10">Columns: Experiment Name, Experiment Date,</text>
+  <text class="text-dark" x="1040" y="700" font-size="10">Sample Name, Timestamp, Channel, Value</text>
+  
+  <!-- Export Button -->
+  <rect class="button-success" x="1020" y="730" width="330" height="50" rx="5"/>
+  <text class="text-white" x="1185" y="760" font-size="15" text-anchor="middle" font-weight="bold">EXPORT TO EXCEL</text>
+  
+  <!-- Additional Actions -->
+  <rect class="button-secondary" x="1020" y="795" width="160" height="35" rx="3"/>
+  <text class="text-white" x="1100" y="817" font-size="11" text-anchor="middle">Save Selection</text>
+  
+  <rect class="button-secondary" x="1190" y="795" width="160" height="35" rx="3"/>
+  <text class="text-white" x="1270" y="817" font-size="11" text-anchor="middle">Reset All</text>
+  
+  <!-- Status Messages Area -->
+  <g id="status-section">
+    <text class="text-dark" x="30" y="875" font-size="16" font-weight="bold">Status Messages</text>
+    
+    <rect class="section-bg" x="30" y="885" width="1340" height="150" rx="5"/>
+    
+    <!-- Success Message Example -->
+    <rect fill="#e8f5e9" stroke="#4caf50" stroke-width="2" x="50" y="905" width="1300" height="30" rx="3"/>
+    <circle class="connected-indicator" cx="70" cy="920" r="8"/>
+    <text class="text-dark" x="90" y="925" font-size="11">Export completed successfully: LabExport_20240128_143022.xlsx saved to C:\Users\Lab\Documents\Exports\</text>
+    
+    <!-- Info Message Example -->
+    <rect fill="#e3f2fd" stroke="#2196f3" stroke-width="2" x="50" y="945" width="1300" height="30" rx="3"/>
+    <circle fill="#2196f3" cx="70" cy="960" r="8"/>
+    <text class="text-white" x="68" y="964" font-size="10" font-weight="bold">i</text>
+    <text class="text-dark" x="90" y="965" font-size="11">Database connection verified. Ready to query instrument data for selected experiments.</text>
+    
+    <!-- Warning Message Example -->
+    <rect fill="#fff3e0" stroke="#ff9800" stroke-width="2" x="50" y="985" width="1300" height="30" rx="3"/>
+    <circle class="warning-indicator" cx="70" cy="1000" r="8"/>
+    <text class="text-dark" x="90" y="1005" font-size="11">Warning: 3 experiments (EXP-2024-023, EXP-2024-045, EXP-2024-071) not found in database and will be excluded from export.</text>
+  </g>
+  
+  <!-- Footer -->
+  <rect fill="#eceff1" x="0" y="1065" width="1400" height="35"/>
+  <text class="text-muted" x="30" y="1085" font-size="10">Lab Data Export Application v1.0 | Database: instruments_main.db | Last export: 2024-01-28 14:30:22</text>
+  <text class="text-muted" x="1350" y="1085" font-size="10" text-anchor="end">Help</text>
+</svg>

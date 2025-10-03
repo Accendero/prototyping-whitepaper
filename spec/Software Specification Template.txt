@@ -1,0 +1,129 @@
+Software Specification Template for Scientific Applications
+
+Application Overview
+
+Application Name
+[Insert Application Name]
+
+Purpose
+[Describe the primary purpose and goals of the application - what problem does it solve?]
+
+Target Users
+[Define the primary user personas and their roles]
+
+Key Features
+[List the main features and capabilities]
+
+[Feature 1]
+[Feature 2]
+[Feature 3]
+
+
+Structure and Technology
+
+Architecture Overview
+[Describe the overall system architecture]
+
+Deployment Model: [e.g., Cloud-based, On-premises, Hybrid]
+
+Technology Stack
+
+Frontend
+
+Language: [Python, JavaScript, Ruby, etc.]
+Framework: [e.g., React, Angular, Vue.js]
+UI Library: [e.g., Material-UI, Bootstrap, Tailwind]
+
+Backend
+
+Language: [e.g., Python, Node.js, Java]
+Framework: [e.g., Django, Flask, Express, Spring Boot]
+API Style: [e.g., REST, GraphQL, gRPC]
+
+Database
+
+Primary Database: [e.g., PostgreSQL, MongoDB, MySQL]
+
+External Integrations
+[List external systems, APIs, or data sources]
+
+[Integration 1]: [Purpose and connection method]
+[Integration 2]: [Purpose and connection method]
+[Integration 3]: [Purpose and connection method]
+
+Other
+
+[Other key application notes]
+
+Application Workflow
+
+Workflow Overview
+[Provide a high-level description of the user journey through the application]
+
+Screen 1: [Screen Name/Title]
+Screen Purpose
+[Describe what this screen accomplishes in the workflow]
+User Actions
+[List the primary actions users can take on this screen]
+
+Action 1: [Description]
+Action 2: [Description]
+Action 3: [Description]
+
+Functional Requirements
+FR-[X].1: [Requirement Title]
+
+Description: [Detailed description of the requirement]
+Acceptance Criteria:
+
+[Criterion 1]
+[Criterion 2]
+[Criterion 3]
+
+FR-[X].2: [Requirement Title]
+
+Description: [Detailed description of the requirement]
+Priority: [High/Medium/Low]
+Acceptance Criteria:
+
+[Criterion 1]
+[Criterion 2]
+
+FR-[X].3: [Requirement Title]
+
+Description: [Detailed description of the requirement]
+Priority: [High/Medium/Low]
+Acceptance Criteria:
+
+[Criterion 1]
+[Criterion 2]
+
+Data Requirements
+[Specify data inputs, outputs, and validation rules]
+
+Input Data:
+
+[Data field 1]: [Type, format, validation rules]
+[Data field 2]: [Type, format, validation rules]
+
+Output Data:
+
+[Data field 1]: [Type, format]
+[Data field 2]: [Type, format]
+
+Validation Rules:
+
+[Rule 1]
+[Rule 2]
+
+Navigation
+
+Previous Screen: [Link to previous screen in workflow]
+Next Screen: [Link to next screen in workflow]
+Alternative Paths: [Any conditional navigation based on user actions]
+
+UI Wireframe
+svg[Insert SVG wireframe code here based on the template provided - customize colors, labels, and layout to match this specific screen's requirements]
+
+Screen 2: [Screen Name/Title]
+[Repeat the same structure as Screen 1]

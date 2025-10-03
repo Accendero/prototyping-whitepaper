@@ -1,0 +1,306 @@
+<svg viewBox="0 0 1400 1100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Define styles with customizable primary and secondary colors -->
+  <defs>
+    <style>
+      :root {
+        --primary-color: #3498db;
+        --primary-dark: #2980b9;
+        --secondary-color: #2c3e50;
+        --secondary-dark: #1a252f;
+      }
+      .title-bar { fill: var(--secondary-color, #2c3e50); }
+      .nav-bar { fill: var(--secondary-dark, #34495e); }
+      .nav-item { fill: #7f8c8d; stroke: #95a5a6; stroke-width: 2; }
+      .nav-item-active { fill: var(--primary-color, #3498db); stroke: var(--primary-dark, #2980b9); stroke-width: 2; }
+      .subtitle-bar { fill: #ecf0f1; }
+      .section-bg { fill: #ffffff; stroke: #bdc3c7; stroke-width: 1; }
+      .input-area { fill: #f8f9fa; stroke: #dee2e6; stroke-width: 2; stroke-dasharray: 5,5; }
+      .process-area { fill: #ffffff; stroke: #adb5bd; stroke-width: 1; }
+      .button { fill: var(--primary-color, #3498db); stroke: var(--primary-dark, #2980b9); stroke-width: 1; cursor: pointer; }
+      .button-secondary { fill: #95a5a6; stroke: #7f8c8d; stroke-width: 1; }
+      .button-success { fill: #27ae60; stroke: #229954; stroke-width: 1; }
+      .text-white { fill: #ffffff; font-family: Arial, sans-serif; }
+      .text-dark { fill: #2c3e50; font-family: Arial, sans-serif; }
+      .text-muted { fill: #7f8c8d; font-family: Arial, sans-serif; }
+      .table-header { fill: var(--secondary-color, #34495e); }
+      .table-row { fill: #ecf0f1; }
+      .table-row-alt { fill: #ffffff; }
+      .icon-box { fill: none; stroke: #95a5a6; stroke-width: 2; }
+      .connected-indicator { fill: #4caf50; }
+      .warning-indicator { fill: #ff9800; }
+      .info-indicator { fill: var(--primary-color, #2196f3); }
+    </style>
+  </defs>
+  
+  <!-- Title Bar Section -->
+  <rect class="title-bar" x="0" y="0" width="1400" height="60" rx="0"/>
+  <text class="text-white" x="20" y="38" font-size="20" font-weight="bold">[Company Name]</text>
+  <text class="text-white" x="300" y="38" font-size="18" font-weight="normal">| [Application Name]</text>
+  <text class="text-white" x="1250" y="35" font-size="12" text-anchor="end">Logged in as: [User Name]</text>
+  
+  <!-- Navigation Bar Section -->
+  <rect class="nav-bar" x="0" y="60" width="1400" height="70"/>
+  
+  <!-- Navigation Steps -->
+  <g id="nav-step-1">
+    <rect class="nav-item-active" x="50" y="75" width="200" height="40" rx="5"/>
+    <circle fill="#ffffff" cx="90" cy="95" r="12"/>
+    <text class="text-dark" x="85" y="100" font-size="14" font-weight="bold">1</text>
+    <text class="text-white" x="110" y="100" font-size="14" font-weight="bold">Step 1: Input</text>
+  </g>
+  
+  <g id="nav-connector-1">
+    <line x1="250" y1="95" x2="290" y2="95" stroke="#95a5a6" stroke-width="2"/>
+    <polygon points="290,95 285,90 285,100" fill="#95a5a6"/>
+  </g>
+  
+  <g id="nav-step-2">
+    <rect class="nav-item" x="290" y="75" width="200" height="40" rx="5"/>
+    <circle fill="#ffffff" cx="330" cy="95" r="12"/>
+    <text class="text-dark" x="325" y="100" font-size="14" font-weight="bold">2</text>
+    <text class="text-white" x="350" y="100" font-size="14">Step 2: Process</text>
+  </g>
+  
+  <g id="nav-connector-2">
+    <line x1="490" y1="95" x2="530" y2="95" stroke="#95a5a6" stroke-width="2"/>
+    <polygon points="530,95 525,90 525,100" fill="#95a5a6"/>
+  </g>
+  
+  <g id="nav-step-3">
+    <rect class="nav-item" x="530" y="75" width="200" height="40" rx="5"/>
+    <circle fill="#ffffff" cx="570" cy="95" r="12"/>
+    <text class="text-dark" x="565" y="100" font-size="14" font-weight="bold">3</text>
+    <text class="text-white" x="590" y="100" font-size="14">Step 3: Review</text>
+  </g>
+  
+  <g id="nav-connector-3">
+    <line x1="730" y1="95" x2="770" y2="95" stroke="#95a5a6" stroke-width="2"/>
+    <polygon points="770,95 765,90 765,100" fill="#95a5a6"/>
+  </g>
+  
+  <g id="nav-step-4">
+    <rect class="nav-item" x="770" y="75" width="200" height="40" rx="5"/>
+    <circle fill="#ffffff" cx="810" cy="95" r="12"/>
+    <text class="text-dark" x="805" y="100" font-size="14" font-weight="bold">4</text>
+    <text class="text-white" x="830" y="100" font-size="14">Step 4: Output</text>
+  </g>
+  
+  <!-- Subtitle Bar Section -->
+  <rect class="subtitle-bar" x="0" y="130" width="1400" height="50"/>
+  <text class="text-dark" x="30" y="155" font-size="20" font-weight="bold">[Current Step Title]</text>
+  <text class="text-muted" x="30" y="172" font-size="12">[Brief description of what the user needs to do in this step]</text>
+  
+  <!-- Main Content Area -->
+  
+  <!-- Input Section -->
+  <g id="input-section">
+    <text class="text-dark" x="30" y="215" font-size="16" font-weight="bold">Data Input</text>
+    
+    <!-- File Upload Area -->
+    <rect class="input-area" x="30" y="225" width="450" height="180" rx="5"/>
+    <g id="upload-icon">
+      <rect class="icon-box" x="220" y="255" width="70" height="60" rx="3"/>
+      <polyline points="240,285 255,270 270,285" fill="none" stroke="#95a5a6" stroke-width="2"/>
+      <line x1="255" y1="270" x2="255" y2="305" stroke="#95a5a6" stroke-width="2"/>
+    </g>
+    <text class="text-muted" x="240" y="335" font-size="14" text-anchor="middle">Drag and drop files here</text>
+    <text class="text-muted" x="240" y="355" font-size="12" text-anchor="middle">or click to browse</text>
+    <text class="text-muted" x="240" y="375" font-size="10" text-anchor="middle">Accepted formats: CSV, XLSX, TXT</text>
+    
+    <!-- API Data Source Indicator -->
+    <rect class="section-bg" x="510" y="225" width="450" height="180" rx="5"/>
+    <text class="text-dark" x="530" y="250" font-size="14" font-weight="bold">Connected Data Sources</text>
+    
+    <g id="data-source-1">
+      <rect fill="#e8f5e9" stroke="#4caf50" stroke-width="2" x="530" y="265" width="200" height="40" rx="3"/>
+      <circle class="connected-indicator" cx="550" cy="285" r="6"/>
+      <text class="text-dark" x="565" y="290" font-size="12">[Database Name]</text>
+    </g>
+    
+    <g id="data-source-2">
+      <rect fill="#fff3e0" stroke="#ff9800" stroke-width="2" x="530" y="315" width="200" height="40" rx="3"/>
+      <circle class="warning-indicator" cx="550" cy="335" r="6"/>
+      <text class="text-dark" x="565" y="340" font-size="12">[API Service Name]</text>
+    </g>
+    
+    <g id="data-source-3">
+      <rect fill="#e3f2fd" stroke-width="2" x="530" y="365" width="200" height="40" rx="3"/>
+      <circle class="info-indicator" cx="550" cy="385" r="6"/>
+      <text class="text-dark" x="565" y="390" font-size="12">[External System]</text>
+    </g>
+    
+    <rect class="button-secondary" x="760" y="275" width="180" height="35" rx="3"/>
+    <text class="text-white" x="850" y="297" font-size="12" text-anchor="middle">Configure Sources</text>
+  </g>
+  
+  <!-- Process Step Section -->
+  <g id="process-section">
+    <text class="text-dark" x="30" y="445" font-size="16" font-weight="bold">Processing Controls</text>
+    
+    <!-- Control Panel -->
+    <rect class="section-bg" x="30" y="455" width="350" height="260" rx="5"/>
+    
+    <!-- Parameter inputs -->
+    <text class="text-dark" x="50" y="485" font-size="12">Parameter 1:</text>
+    <rect fill="#ffffff" stroke="#bdc3c7" stroke-width="1" x="50" y="495" width="300" height="30" rx="3"/>
+    <text class="text-muted" x="60" y="515" font-size="11">[Input value or dropdown]</text>
+    
+    <text class="text-dark" x="50" y="545" font-size="12">Parameter 2:</text>
+    <rect fill="#ffffff" stroke="#bdc3c7" stroke-width="1" x="50" y="555" width="300" height="30" rx="3"/>
+    <text class="text-muted" x="60" y="575" font-size="11">[Input value or selection]</text>
+    
+    <text class="text-dark" x="50" y="605" font-size="12">Options:</text>
+    <g id="checkbox-1">
+      <rect fill="#ffffff" stroke="#bdc3c7" stroke-width="1" x="50" y="615" width="16" height="16" rx="2"/>
+      <text class="text-dark" x="75" y="628" font-size="11">[Option 1]</text>
+    </g>
+    <g id="checkbox-2">
+      <rect fill="#ffffff" stroke="#bdc3c7" stroke-width="1" x="50" y="640" width="16" height="16" rx="2"/>
+      <text class="text-dark" x="75" y="653" font-size="11">[Option 2]</text>
+    </g>
+    
+    <rect class="button" x="50" y="675" width="300" height="35" rx="3"/>
+    <text class="text-white" x="200" y="697" font-size="13" text-anchor="middle" font-weight="bold">Run Process</text>
+    
+    <!-- Data Preview / Results Table -->
+    <rect class="section-bg" x="410" y="455" width="950" height="410" rx="5"/>
+    <text class="text-dark" x="430" y="485" font-size="14" font-weight="bold">Data Preview / Results</text>
+    
+    <!-- Table Header -->
+    <rect class="table-header" x="430" y="495" width="900" height="30"/>
+    <!-- Select All Checkbox -->
+    <rect fill="#ffffff" stroke="#ffffff" stroke-width="1" x="440" y="505" width="12" height="12" rx="2"/>
+    <text class="text-white" x="470" y="515" font-size="11" font-weight="bold">[Column 1]</text>
+    <text class="text-white" x="650" y="515" font-size="11" font-weight="bold">[Column 2]</text>
+    <text class="text-white" x="850" y="515" font-size="11" font-weight="bold">[Column 3]</text>
+    <text class="text-white" x="1050" y="515" font-size="11" font-weight="bold">[Column 4]</text>
+    
+    <!-- Table Rows with Checkboxes -->
+    <rect class="table-row-alt" x="430" y="525" width="900" height="25"/>
+    <rect fill="#ffffff" stroke="#bdc3c7" stroke-width="1" x="440" y="532" width="12" height="12" rx="2"/>
+    <text class="text-dark" x="470" y="542" font-size="10">[Data cell]</text>
+    <text class="text-dark" x="650" y="542" font-size="10">[Data cell]</text>
+    <text class="text-dark" x="850" y="542" font-size="10">[Data cell]</text>
+    <text class="text-dark" x="1050" y="542" font-size="10">[Data cell]</text>
+    
+    <rect class="table-row" x="430" y="550" width="900" height="25"/>
+    <rect fill="#ffffff" stroke="#bdc3c7" stroke-width="1" x="440" y="557" width="12" height="12" rx="2"/>
+    <text class="text-dark" x="470" y="567" font-size="10">[Data cell]</text>
+    <text class="text-dark" x="650" y="567" font-size="10">[Data cell]</text>
+    <text class="text-dark" x="850" y="567" font-size="10">[Data cell]</text>
+    <text class="text-dark" x="1050" y="567" font-size="10">[Data cell]</text>
+    
+    <rect class="table-row-alt" x="430" y="575" width="900" height="25"/>
+    <rect fill="#ffffff" stroke="#bdc3c7" stroke-width="1" x="440" y="582" width="12" height="12" rx="2"/>
+    <text class="text-dark" x="470" y="592" font-size="10">[Data cell]</text>
+    <text class="text-dark" x="650" y="592" font-size="10">[Data cell]</text>
+    <text class="text-dark" x="850" y="592" font-size="10">[Data cell]</text>
+    <text class="text-dark" x="1050" y="592" font-size="10">[Data cell]</text>
+    
+    <rect class="table-row" x="430" y="600" width="900" height="25"/>
+    <rect fill="#ffffff" stroke="#bdc3c7" stroke-width="1" x="440" y="607" width="12" height="12" rx="2"/>
+    <text class="text-dark" x="470" y="617" font-size="10">[Data cell]</text>
+    <text class="text-dark" x="650" y="617" font-size="10">[Data cell]</text>
+    <text class="text-dark" x="850" y="617" font-size="10">[Data cell]</text>
+    <text class="text-dark" x="1050" y="617" font-size="10">[Data cell]</text>
+    
+    <rect class="table-row-alt" x="430" y="625" width="900" height="25"/>
+    <rect fill="#ffffff" stroke="#bdc3c7" stroke-width="1" x="440" y="632" width="12" height="12" rx="2"/>
+    <text class="text-dark" x="470" y="642" font-size="10">[Data cell]</text>
+    <text class="text-dark" x="650" y="642" font-size="10">[Data cell]</text>
+    <text class="text-dark" x="850" y="642" font-size="10">[Data cell]</text>
+    <text class="text-dark" x="1050" y="642" font-size="10">[Data cell]</text>
+    
+    <!-- Pagination Controls -->
+    <g id="pagination">
+      <text class="text-muted" x="430" y="670" font-size="10">Showing 1-5 of 247 items</text>
+      
+      <!-- Rows per page selector -->
+      <text class="text-muted" x="650" y="670" font-size="10">Rows per page:</text>
+      <rect fill="#ffffff" stroke="#bdc3c7" stroke-width="1" x="750" y="657" width="60" height="20" rx="3"/>
+      <text class="text-dark" x="780" y="671" font-size="10" text-anchor="middle">10</text>
+      <polygon points="805,665 800,670 795,665" fill="#7f8c8d"/>
+      
+      <!-- Page navigation -->
+      <text class="text-muted" x="850" y="670" font-size="10">Page:</text>
+      
+      <!-- First page button -->
+      <rect class="button-secondary" x="900" y="657" width="30" height="20" rx="3"/>
+      <text class="text-white" x="915" y="671" font-size="10" text-anchor="middle">«</text>
+      
+      <!-- Previous page button -->
+      <rect class="button-secondary" x="935" y="657" width="30" height="20" rx="3"/>
+      <text class="text-white" x="950" y="671" font-size="10" text-anchor="middle">‹</text>
+      
+      <!-- Page number input -->
+      <rect fill="#ffffff" stroke="#bdc3c7" stroke-width="1" x="970" y="657" width="40" height="20" rx="3"/>
+      <text class="text-dark" x="990" y="671" font-size="10" text-anchor="middle">1</text>
+      
+      <text class="text-muted" x="1015" y="670" font-size="10">of 50</text>
+      
+      <!-- Next page button -->
+      <rect class="button" x="1060" y="657" width="30" height="20" rx="3"/>
+      <text class="text-white" x="1075" y="671" font-size="10" text-anchor="middle">›</text>
+      
+      <!-- Last page button -->
+      <rect class="button-secondary" x="1095" y="657" width="30" height="20" rx="3"/>
+      <text class="text-white" x="1110" y="671" font-size="10" text-anchor="middle">»</text>
+    </g>
+    
+    <!-- Visualization Area -->
+    <rect fill="#f8f9fa" stroke="#dee2e6" stroke-width="1" x="430" y="695" width="440" height="140" rx="3"/>
+    <text class="text-muted" x="650" y="765" font-size="12" text-anchor="middle">[Chart/Graph Visualization Area]</text>
+    
+    <!-- Statistics Panel -->
+    <rect fill="#f8f9fa" stroke="#dee2e6" stroke-width="1" x="890" y="695" width="440" height="140" rx="3"/>
+    <text class="text-dark" x="910" y="720" font-size="11" font-weight="bold">Summary Statistics</text>
+    <text class="text-dark" x="910" y="745" font-size="10">Total Records: [###]</text>
+    <text class="text-dark" x="910" y="765" font-size="10">Processed: [###]</text>
+    <text class="text-dark" x="910" y="785" font-size="10">Success Rate: [##%]</text>
+    <text class="text-dark" x="910" y="805" font-size="10">Errors: [###]</text>
+  </g>
+  
+  <!-- Output/Next Step Section -->
+  <g id="output-section">
+    <text class="text-dark" x="30" y="890" font-size="16" font-weight="bold">Output + Continue</text>
+    
+    <!-- Export Options -->
+    <rect class="section-bg" x="30" y="900" width="680" height="160" rx="5"/>
+    <text class="text-dark" x="50" y="925" font-size="13" font-weight="bold">Export Results</text>
+    
+    <rect class="button-secondary" x="50" y="940" width="150" height="35" rx="3"/>
+    <text class="text-white" x="125" y="962" font-size="11" text-anchor="middle">Download CSV</text>
+    
+    <rect class="button-secondary" x="220" y="940" width="150" height="35" rx="3"/>
+    <text class="text-white" x="295" y="962" font-size="11" text-anchor="middle">Download Excel</text>
+    
+    <rect class="button-secondary" x="390" y="940" width="150" height="35" rx="3"/>
+    <text class="text-white" x="465" y="962" font-size="11" text-anchor="middle">Download PDF</text>
+    
+    <rect class="button-secondary" x="560" y="940" width="150" height="35" rx="3"/>
+    <text class="text-white" x="635" y="962" font-size="11" text-anchor="middle">Generate Report</text>
+    
+    <text class="text-dark" x="50" y="1005" font-size="13" font-weight="bold">Save to:</text>
+    <rect fill="#ffffff" stroke="#bdc3c7" stroke-width="1" x="50" y="1015" width="400" height="30" rx="3"/>
+    <text class="text-muted" x="60" y="1035" font-size="11">[Select destination or database]</text>
+    
+    <rect class="button" x="470" y="1015" width="120" height="30" rx="3"/>
+    <text class="text-white" x="530" y="1035" font-size="11" text-anchor="middle">Save</text>
+    
+    <!-- Navigation Buttons -->
+    <rect class="section-bg" x="730" y="900" width="630" height="160" rx="5"/>
+    
+    <rect class="button-secondary" x="760" y="940" width="180" height="45" rx="3"/>
+    <text class="text-white" x="850" y="967" font-size="13" text-anchor="middle">← Previous Step</text>
+    
+    <rect class="button-success" x="1150" y="940" width="180" height="45" rx="3"/>
+    <text class="text-white" x="1240" y="967" font-size="13" text-anchor="middle" font-weight="bold">Next Step →</text>
+    
+    <rect class="button-secondary" x="960" y="1015" width="180" height="30" rx="3"/>
+    <text class="text-white" x="1050" y="1035" font-size="11" text-anchor="middle">Save and Exit</text>
+  </g>
+  
+  <!-- Footer -->
+  <rect fill="#ecf0f1" x="0" y="1065" width="1400" height="20"/>
+  <text class="text-muted" x="30" y="1079" font-size="9">Version 1.0 | [Last saved: timestamp]</text>
+</svg>
